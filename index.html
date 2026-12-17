@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AAMR Office Suite: PDF, Excel, Word and QR tools for Android</title>
+<meta name="description" content="Android app for PDFs, spreadsheets, text documents and QR codes. Files are processed on your device.">
+<meta name="theme-color" content="#050505">
+<link rel="canonical" href="https://jabawockeez228-dotcom.github.io/">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AAMR Office Suite: PDF, Excel, Word and QR tools for Android">
+<meta property="og:description" content="Android app for PDFs, spreadsheets, text documents and QR codes. Files are processed on your device.">
+<meta property="og:url" content="https://jabawockeez228-dotcom.github.io/">
+<meta property="og:image" content="https://jabawockeez228-dotcom.github.io/assets/og-image.jpg">
+<link rel="stylesheet" href="styles.css">
+<script>
+/* Language comes from ?lang=ru|en, otherwise from the browser. Nothing is stored on the device. */
+(function () {
+  var titles = { ru: "AAMR Office Suite: PDF, Excel, Word и QR на Android", en: "AAMR Office Suite: PDF, Excel, Word and QR tools for Android" };
+  var root = document.documentElement;
+  var asked = new URLSearchParams(location.search).get("lang");
+  var own = (navigator.languages || [navigator.language || "en"])
+    .map(function (l) { return l.slice(0, 2).toLowerCase(); })
+    .filter(function (l) { return titles[l]; })[0];
+  root.lang = titles[asked] ? asked : own || "en";
+  root.classList.add("js");
+
+  function apply() {
+    document.title = titles[root.lang];
+    document.querySelectorAll("[data-set-lang]").forEach(function (btn) {
+      btn.setAttribute("aria-pressed", String(btn.dataset.setLang === root.lang));
+    });
+    document.querySelectorAll("a[data-page]").forEach(function (a) {
+      a.setAttribute("href", a.dataset.page + "?lang=" + root.lang);
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    apply();
+    document.querySelectorAll("[data-set-lang]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        root.lang = btn.dataset.setLang;
+        history.replaceState(null, "", "?lang=" + root.lang);
+        apply();
+      });
+    });
+  });
+})();
+</script>
+</head>
+<body>
+<header class="wrap bar">
+<a class="home-link" href="index.html" data-page="index.html">AAMR</a>
+<div class="langs" role="group" aria-label="Язык / Language">
+<button type="button" data-set-lang="ru" aria-pressed="false" lang="ru" aria-label="Русский">RU</button>
+<button type="button" data-set-lang="en" aria-pressed="false" lang="en" aria-label="English">EN</button>
+</div>
+</header>
+<main>
+<section class="wrap hero">
+<div>
+<h1 class="metal">AAMR<br>Office Suite</h1>
+<p class="formats">PDF • Excel • Word • QR Tools</p>
+<p class="lead" data-l="ru" lang="ru">Восемь офисных инструментов в одном приложении для Android. Читайте и создавайте PDF, правьте таблицы и документы, сканируйте и создавайте QR-коды. Файлы обрабатываются на самом телефоне.</p>
+<p class="lead" data-l="en" lang="en">Eight office tools in one Android app. Read and create PDFs, edit spreadsheets and documents, scan and make QR codes. Files are processed on the phone itself.</p>
+<p class="status" data-l="ru" lang="ru">Приложение готовится к выходу в Google Play. Ссылка появится здесь после публикации.</p>
+<p class="status" data-l="en" lang="en">The app is being prepared for Google Play. The link will appear here once it is published.</p>
+</div>
+<img class="hero-logo" src="assets/logo.webp" width="1024" height="1024" alt="AAMR Office Suite">
+</section>
+
+<section class="wrap" aria-labelledby="tools">
+<h2 class="section-title" id="tools"><span data-l="ru" lang="ru">Что внутри</span>
+<span data-l="en" lang="en">What is inside</span></h2>
+<div class="plate-frame">
+<ul class="plate">
+<li style="--glow: #ef5b63">
+<img src="assets/pdf-reader.webp" alt="" width="192" height="192">
+<div>
+<h3>PDF Reader</h3>
+<p data-l="ru" lang="ru">Чтение PDF: масштаб, миниатюры страниц, поиск по тексту, файлы с паролем.</p>
+<p data-l="en" lang="en">Read PDFs with zoom, page thumbnails, text search and support for password-protected files.</p>
+</div>
+</li>
+<li style="--glow: #5bbcf2">
+<img src="assets/pdf-creator.webp" alt="" width="192" height="192">
+<div>
+<h3>PDF Creator</h3>
+<p data-l="ru" lang="ru">Создание PDF из текста, фото и сканов камеры.</p>
+<p data-l="en" lang="en">Make a PDF from text, photos or pages scanned with the camera.</p>
+</div>
+</li>
+<li style="--glow: #9a84f5">
+<img src="assets/qr-scanner.webp" alt="" width="192" height="192">
+<div>
+<h3>QR Scanner</h3>
+<p data-l="ru" lang="ru">Сканирование камерой или из картинки. Ссылка откроется только после вашего подтверждения.</p>
+<p data-l="en" lang="en">Scan with the camera or from a picture. Links open only after you confirm.</p>
+</div>
+</li>
+<li style="--glow: #f2c75b">
+<img src="assets/qr-generator.webp" alt="" width="192" height="192">
+<div>
+<h3>QR Generator</h3>
+<p data-l="ru" lang="ru">QR-коды для текста, ссылок, Wi‑Fi, контактов и событий. Экспорт в PNG, SVG и PDF.</p>
+<p data-l="en" lang="en">Create codes for text, links, Wi‑Fi, contacts and events. Export to PNG, SVG and PDF.</p>
+</div>
+</li>
+<li style="--glow: #3fd08a">
+<img src="assets/excel.webp" alt="" width="192" height="192">
+<div>
+<h3>Excel Editor</h3>
+<p data-l="ru" lang="ru">Просмотр и правка XLSX и CSV: формулы, форматирование, несколько листов.</p>
+<p data-l="en" lang="en">View and edit XLSX and CSV files with formulas, formatting and multiple sheets.</p>
+</div>
+</li>
+<li style="--glow: #5f8cf5">
+<img src="assets/word.webp" alt="" width="192" height="192">
+<div>
+<h3>Word Editor</h3>
+<p data-l="ru" lang="ru">Правка DOCX и TXT, поиск и замена. Оформление и изображения сохраняются.</p>
+<p data-l="en" lang="en">Edit DOCX and TXT files, find and replace. Formatting and images are kept.</p>
+</div>
+</li>
+<li style="--glow: #f2a93b">
+<img src="assets/my-files.webp" alt="" width="192" height="192">
+<div>
+<h3><span data-l="ru" lang="ru">Мои файлы</span>
+<span data-l="en" lang="en">My Files</span></h3>
+<p data-l="ru" lang="ru">Недавние и избранные документы: поиск, сортировка, переименование.</p>
+<p data-l="en" lang="en">Recent and favourite documents, with search, sorting and renaming.</p>
+</div>
+</li>
+<li style="--glow: #b47cf7">
+<img src="assets/unit-converter.webp" alt="" width="192" height="192">
+<div>
+<h3>Unit Converter</h3>
+<p data-l="ru" lang="ru">Длина, масса, температура, данные и другие единицы. Всего 12 категорий.</p>
+<p data-l="en" lang="en">Length, mass, temperature, data and more. 12 categories in all.</p>
+</div>
+</li>
+</ul>
+</div>
+</section>
+
+<section class="wrap device">
+<div class="screen">
+<img data-l="ru" src="assets/home-ru.webp" width="648" height="1080" alt="Главный экран AAMR Office Suite с восемью инструментами">
+<img data-l="en" src="assets/home-en.webp" width="648" height="1080" alt="AAMR Office Suite home screen with eight tools">
+</div>
+<div class="device-text">
+<h2 class="section-title"><span data-l="ru" lang="ru">Ваши файлы остаются на телефоне</span>
+<span data-l="en" lang="en">Your files stay on your phone</span></h2>
+<p data-l="ru" lang="ru">У приложения нет своего сервера и учётных записей. Документы, фото и содержимое QR-кодов обрабатываются на устройстве и к нам не попадают.</p>
+<p data-l="en" lang="en">The app has no server of its own and no accounts. Documents, photos and QR contents are processed on the device and never reach us.</p>
+<p data-l="ru" lang="ru">Все инструменты бесплатны. Внизу экрана показывается баннер Google AdMob, и рекламный сервис Google собирает технические данные. Что именно и как этим управлять, описано в политике конфиденциальности.</p>
+<p data-l="en" lang="en">Every tool is free. A Google AdMob banner is shown at the bottom of the screen, and Google’s ad service collects technical data. The privacy policy explains what is collected and how to control it.</p>
+<p><a href="privacy.html" data-page="privacy.html"><span data-l="ru" lang="ru">Прочитать политику конфиденциальности</span>
+<span data-l="en" lang="en">Read the privacy policy</span></a></p>
+</div>
+</section>
+</main>
+<footer class="foot">
+<div class="wrap">
+<div class="foot-grid">
+<div>
+<p data-l="ru" lang="ru">Вопросы о приложении</p>
+<p data-l="en" lang="en">Questions about the app</p>
+<a class="contact" href="mailto:abrorprince93@gmail.com">abrorprince93@gmail.com</a>
+</div>
+<div><a href="privacy.html" data-page="privacy.html"><span data-l="ru" lang="ru">Политика конфиденциальности</span>
+<span data-l="en" lang="en">Privacy policy</span></a></div>
+</div>
+<p class="small" data-l="ru" lang="ru">© 2026 AAMR. Microsoft, Excel и Word являются товарными знаками Microsoft. AAMR Office Suite разработан независимо и не связан с Microsoft.</p>
+<p class="small" data-l="en" lang="en">© 2026 AAMR. Microsoft, Excel and Word are trademarks of Microsoft. AAMR Office Suite is an independent app and is not affiliated with Microsoft.</p>
+</div>
+</footer>
+</body>
+</html>

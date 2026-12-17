@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AAMR Office Suite privacy policy</title>
+<meta name="description" content="How the AAMR Office Suite Android app handles data: on-device processing, AdMob ads, consent, retention and deletion.">
+<meta name="theme-color" content="#050505">
+<link rel="canonical" href="https://jabawockeez228-dotcom.github.io/privacy.html">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AAMR Office Suite privacy policy">
+<meta property="og:description" content="How the AAMR Office Suite Android app handles data: on-device processing, AdMob ads, consent, retention and deletion.">
+<meta property="og:url" content="https://jabawockeez228-dotcom.github.io/privacy.html">
+<meta property="og:image" content="https://jabawockeez228-dotcom.github.io/assets/og-image.jpg">
+<link rel="stylesheet" href="styles.css">
+<script>
+/* Language comes from ?lang=ru|en, otherwise from the browser. Nothing is stored on the device. */
+(function () {
+  var titles = { ru: "Политика конфиденциальности AAMR Office Suite", en: "AAMR Office Suite privacy policy" };
+  var root = document.documentElement;
+  var asked = new URLSearchParams(location.search).get("lang");
+  var own = (navigator.languages || [navigator.language || "en"])
+    .map(function (l) { return l.slice(0, 2).toLowerCase(); })
+    .filter(function (l) { return titles[l]; })[0];
+  root.lang = titles[asked] ? asked : own || "en";
+  root.classList.add("js");
+
+  function apply() {
+    document.title = titles[root.lang];
+    document.querySelectorAll("[data-set-lang]").forEach(function (btn) {
+      btn.setAttribute("aria-pressed", String(btn.dataset.setLang === root.lang));
+    });
+    document.querySelectorAll("a[data-page]").forEach(function (a) {
+      a.setAttribute("href", a.dataset.page + "?lang=" + root.lang);
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    apply();
+    document.querySelectorAll("[data-set-lang]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        root.lang = btn.dataset.setLang;
+        history.replaceState(null, "", "?lang=" + root.lang);
+        apply();
+      });
+    });
+  });
+})();
+</script>
+</head>
+<body>
+<header class="wrap bar">
+<a class="home-link" href="index.html" data-page="index.html"><img src="assets/logo.webp" alt="" width="1024" height="1024">AAMR Office Suite</a>
+<div class="langs" role="group" aria-label="Язык / Language">
+<button type="button" data-set-lang="ru" aria-pressed="false" lang="ru" aria-label="Русский">RU</button>
+<button type="button" data-set-lang="en" aria-pressed="false" lang="en" aria-label="English">EN</button>
+</div>
+</header>
+<main class="policy">
+<article class="doc" data-l="ru" lang="ru">
+<h1>Политика конфиденциальности AAMR Office Suite</h1>
+<p class="meta">Действует с 17 декабря 2026 г. Приложение для Android, пакет com.nexora.app, версия 1.3.3.</p>
+<p>Эта политика описывает, какие данные обрабатывает приложение <b>AAMR Office Suite</b>. Разработчик: <b>AAMR</b> (далее «мы»). Почта для вопросов о данных: <a href="mailto:abrorprince93@gmail.com">abrorprince93@gmail.com</a>.</p>
+
+<h2>1. Коротко</h2>
+<ul>
+<li>Документы, фото и QR-коды обрабатываются <b>на вашем устройстве</b>. У приложения нет своего сервера и учётных записей, поэтому мы не получаем ваши файлы, тексты, пароли и содержимое QR-кодов.</li>
+<li>Приложение показывает баннер <b>Google AdMob</b>. Рекламный сервис Google и библиотеки Google ML Kit передают в Google технические данные, они перечислены в разделах 4 и 5.</li>
+<li>Мы не подключали к приложению собственных сервисов аналитики и отправки отчётов о сбоях.</li>
+<li>Мы не продаём ваши данные.</li>
+</ul>
+
+<h2>2. Что обрабатывается только на устройстве</h2>
+<h3>Чтение PDF</h3>
+<p>Приложение открывает файл, который вы выбрали или передали из другого приложения. Для поиска и для файлов с паролем создаётся временная копия, она удаляется при закрытии документа. Пароль не сохраняется. Номер последней открытой страницы хранится в настройках приложения.</p>
+<h3>Инструменты PDF</h3>
+<p>Объединение, разделение, сжатие, работа со страницами и паролями выполняются на устройстве. Исходный файл не меняется, результат сохраняется копией в папку Download/AAMR. Рабочие файлы удаляются при выходе из инструмента, пароли не сохраняются.</p>
+<h3>Создание PDF и сканер документов</h3>
+<p>Используются введённый текст, выбранные фото, снимки камеры и страницы из сканера документов Google, который работает через сервисы Google Play на устройстве. Готовый PDF сохраняется в Download/AAMR. Снимки камеры остаются во временном кэше приложения, пока вы или система его не очистите.</p>
+<h3>Сканер QR-кодов</h3>
+<p>Изображение с камеры или выбранная картинка распознаются на устройстве. Кадры не сохраняются. Результат попадает в историю сканирований: <b>всё содержимое кода</b>, дата и отметка «избранное». Если вы отсканировали код Wi‑Fi, в его содержимом может быть пароль сети. Такую запись можно удалить в истории. Ссылки открываются только после вашего подтверждения.</p>
+<h3>Генератор QR-кодов</h3>
+<p>Код создаётся на устройстве из данных, которые вы ввели. В историю сохраняются содержимое, поля формы, цвета и изображение кода. Код Wi‑Fi с паролем сохраняется, только если вы сами включили «Сохранить в истории». Добавленный логотип не сохраняется. Координаты вы вводите вручную, доступ к местоположению приложение не запрашивает.</p>
+<h3>Документы и таблицы</h3>
+<p>Файлы DOCX, TXT, XLSX и CSV редактируются на устройстве. Изменённые DOCX и XLSX сохраняются копией в Download/AAMR, TXT и CSV сохраняются в выбранное вами место.</p>
+<h3>Мои файлы, конвертер и настройки</h3>
+<p>Во внутреннем хранилище приложения находятся список недавних файлов (имя, тип и ссылка на файл), избранное, сортировка, положение в документах, последние единицы конвертера, тема и язык. Там же хранятся счётчик действий и даты, по которым приложение решает, когда предложить оценить его в Google Play.</p>
+
+<h2>3. Разрешения</h2>
+<ul>
+<li><b>Камера</b>: для сканирования QR-кодов и снимков для PDF. Запрашивается при первом использовании, отозвать доступ можно в настройках Android.</li>
+<li><b>Запись в память</b>: только на Android 7–9, чтобы сохранить QR-код в галерею.</li>
+<li><b>Интернет и состояние сети</b>: для рекламы, согласия на неё и сервисов Google.</li>
+<li><b>Рекламный идентификатор</b>: используется рекламным сервисом Google.</li>
+</ul>
+<p>Приложение не запрашивает доступ ко всем файлам, контактам, местоположению, микрофону, SMS и журналу звонков. Файлы вы выбираете в системном окне, а звонки, письма, контакты и события открываются в соответствующих приложениях, где вы сами подтверждаете действие.</p>
+
+<h2>4. Реклама Google AdMob и согласие</h2>
+<p>Внизу рабочих экранов показывается один баннер. Чтобы показывать и измерять рекламу, анализировать её работу и предотвращать мошенничество, Google Mobile Ads SDK может собирать и передавать в Google:</p>
+<ul>
+<li>IP-адрес, по которому можно определить примерное местоположение;</li>
+<li>идентификаторы устройства: рекламный идентификатор Android и App Set ID;</li>
+<li>взаимодействие с рекламой и запуск приложения;</li>
+<li>диагностические данные, модель устройства, версию системы, язык и сведения о сети.</li>
+</ul>
+<p>Перед запросом рекламы приложение использует <b>Google User Messaging Platform (UMP)</b>. Там, где закон требует согласия, например в ЕЭЗ, Великобритании и Швейцарии, появляется форма выбора. Реклама запрашивается только после того, как UMP это разрешит. Ваш выбор хранится на устройстве.</p>
+<p>Изменить выбор можно в приложении: <b>Настройки, «Настройки согласия на рекламу»</b>. Там, где это требуется, внизу главного экрана есть и ссылка «Настройки конфиденциальности». Рекламный идентификатор можно сбросить или удалить в настройках Android.</p>
+<p>Подробнее: <a href="https://policies.google.com/technologies/partner-sites?hl=ru">как Google использует данные приложений партнёров</a>, <a href="https://policies.google.com/privacy?hl=ru">политика конфиденциальности Google</a>.</p>
+
+<h2>5. Другие сервисы Google</h2>
+<ul>
+<li><b>Google ML Kit</b> распознаёт QR-коды и сканирует документы на устройстве. Изображения и распознанное содержимое в Google не передаются. Библиотеки могут отправлять технические данные: модель устройства и версию системы, название и версию приложения, показатели работы, коды ошибок и идентификатор установки. <a href="https://developers.google.com/ml-kit/terms">Условия ML Kit</a>.</li>
+<li><b>Google Play</b> используется для проверки обновлений и окна с оценкой приложения.</li>
+</ul>
+<p>Остальные библиотеки работают с данными на устройстве: ZXing создаёт QR-коды, PdfBox обрабатывает PDF, CameraX управляет камерой.</p>
+
+<h2>6. Сколько хранятся данные</h2>
+<ul>
+<li><b>История QR-кодов и сканирований</b>: до 200 записей в каждой. Когда записей больше, самые старые удаляются, кроме избранных.</li>
+<li><b>Список недавних файлов</b>: до 50 записей.</li>
+<li><b>Временные файлы</b>: копии PDF удаляются при закрытии документа или инструмента, остальной кэш хранится до очистки.</li>
+<li><b>Настройки</b>: пока вы не очистите данные или не удалите приложение.</li>
+<li><b>Созданные и сохранённые файлы</b>: пока вы их не удалите. Файлы в папке Download/AAMR остаются и после удаления приложения.</li>
+<li><b>Данные, собранные Google</b>: по срокам и правилам Google.</li>
+</ul>
+<p>Если в Android включено резервное копирование, система может сохранить настройки приложения и список недавних файлов в вашем аккаунте Google. Истории QR-кодов и сканирований и временные файлы в копию не входят.</p>
+
+<h2>7. Как удалить данные</h2>
+<ul>
+<li>Записи истории QR удаляются по одной. Очистка истории удаляет всё, кроме избранного.</li>
+<li>Временные файлы: <b>Настройки, «Очистить кэш»</b>.</li>
+<li>Документы: раздел «Мои файлы» или любой файловый менеджер.</li>
+<li>Все внутренние данные сразу: в настройках Android откройте AAMR Office Suite, затем «Хранилище», и очистите данные. То же происходит при удалении приложения.</li>
+<li>Данные рекламы: сбросьте или удалите рекламный идентификатор в Android и управляйте данными в аккаунте Google.</li>
+</ul>
+<p>Учётных записей нет, и на нашей стороне данных приложения нет, поэтому удалять у нас нечего. Если вы написали нам письмо, мы можем удалить переписку по вашей просьбе.</p>
+
+<h2>8. Ваши права</h2>
+<p>В зависимости от страны вы можете иметь право на доступ к данным, их исправление и удаление, ограничение обработки, возражение и отзыв согласия. Данные на устройстве вы контролируете сами, согласие на рекламу меняется в настройках приложения. По данным, которые собрал Google, обращайтесь в Google. С вопросами пишите на <a href="mailto:abrorprince93@gmail.com">abrorprince93@gmail.com</a>. Вы также можете подать жалобу в орган по защите данных.</p>
+
+<h2>9. Дети</h2>
+<p>Приложение не предназначено для детей младше 13 лет, и мы сознательно не собираем их данные.</p>
+
+<h2>10. Безопасность</h2>
+<p>Незашифрованные сетевые соединения в приложении запрещены. Внутренние данные лежат в закрытом хранилище приложения, недоступном другим приложениям. Когда вы отправляете файл, другое приложение получает временный доступ только к нему.</p>
+
+<h2>11. Этот сайт</h2>
+<p>На сайте нет файлов cookie, аналитики и рекламы. Он размещён на GitHub Pages, и GitHub может записывать IP-адреса посетителей в целях безопасности. Подробнее: <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">политика конфиденциальности GitHub</a>.</p>
+
+<h2>12. Изменения</h2>
+<p>Если политика изменится, мы обновим эту страницу и дату в начале.</p>
+</article>
+<article class="doc" data-l="en" lang="en">
+<h1>AAMR Office Suite privacy policy</h1>
+<p class="meta">Effective 17 December 2026. Android app, package com.nexora.app, version 1.3.3.</p>
+<p>This policy describes the data processed by the <b>AAMR Office Suite</b> app. Developer: <b>AAMR</b> (“we”). Contact for data questions: <a href="mailto:abrorprince93@gmail.com">abrorprince93@gmail.com</a>.</p>
+
+<h2>1. In short</h2>
+<ul>
+<li>Documents, photos and QR codes are processed <b>on your device</b>. The app has no server of its own and no accounts, so we never receive your files, text, passwords or QR contents.</li>
+<li>The app shows a <b>Google AdMob</b> banner. Google’s ad service and the Google ML Kit libraries send technical data to Google. Sections 4 and 5 list it.</li>
+<li>We have not added any analytics or crash reporting services of our own to the app.</li>
+<li>We do not sell your data.</li>
+</ul>
+
+<h2>2. What is processed only on the device</h2>
+<h3>Reading PDFs</h3>
+<p>The app opens the file you choose or share from another app. Search and password-protected files need a temporary copy, which is deleted when you close the document. The password is not stored. The last page you viewed is kept in the app settings.</p>
+<h3>PDF tools</h3>
+<p>Merging, splitting, compressing, page changes and passwords are handled on the device. The original file is not changed, and the result is saved as a copy in Download/AAMR. Working files are deleted when you leave the tool. Passwords are not stored.</p>
+<h3>Creating PDFs and the document scanner</h3>
+<p>The app uses the text you type, the photos you pick, camera shots and pages from Google’s document scanner, which runs on the device through Google Play services. The finished PDF is saved in Download/AAMR. Camera shots stay in the app’s temporary cache until you or the system clear it.</p>
+<h3>QR scanner</h3>
+<p>The camera image or the picture you pick is decoded on the device. Frames are not saved. The result goes into the scan history: <b>the full contents of the code</b>, the date and the favourite mark. If you scan a Wi‑Fi code, its contents may include the network password. You can delete such an entry from the history. Links open only after you confirm.</p>
+<h3>QR generator</h3>
+<p>The code is created on the device from what you enter. The history keeps the contents, form fields, colours and the code image. A Wi‑Fi code with a password is saved only if you turn on “Save to history” yourself. An added logo is not saved. You type coordinates by hand; the app does not request location access.</p>
+<h3>Documents and spreadsheets</h3>
+<p>DOCX, TXT, XLSX and CSV files are edited on the device. Changed DOCX and XLSX files are saved as a copy in Download/AAMR. TXT and CSV files are saved where you choose.</p>
+<h3>My Files, converter and settings</h3>
+<p>The app’s internal storage keeps the list of recent files (name, type and file link), favourites, sort order, your position in documents, the last converter units, theme and language. It also keeps an action counter and dates that decide when the app offers to rate it on Google Play.</p>
+
+<h2>3. Permissions</h2>
+<ul>
+<li><b>Camera</b>: to scan QR codes and take photos for PDFs. Requested on first use; you can revoke it in Android settings.</li>
+<li><b>Storage write access</b>: on Android 7–9 only, to save a QR code to the gallery.</li>
+<li><b>Internet and network state</b>: for ads, ad consent and Google services.</li>
+<li><b>Advertising ID</b>: used by Google’s ad service.</li>
+</ul>
+<p>The app does not request access to all files, contacts, location, microphone, SMS or call log. You pick files in the system window. Calls, e-mails, contacts and events open in the matching app, where you confirm the action yourself.</p>
+
+<h2>4. Google AdMob ads and consent</h2>
+<p>One banner is shown at the bottom of the working screens. To serve and measure ads, analyse how they perform and prevent fraud, the Google Mobile Ads SDK may collect and send to Google:</p>
+<ul>
+<li>the IP address, from which an approximate location can be derived;</li>
+<li>device identifiers: the Android advertising ID and App Set ID;</li>
+<li>interactions with ads and app launches;</li>
+<li>diagnostics, device model, system version, language and network information.</li>
+</ul>
+<p>Before requesting ads, the app uses the <b>Google User Messaging Platform (UMP)</b>. Where the law requires consent, for example in the EEA, the UK and Switzerland, a choice form appears. Ads are requested only once UMP allows it. Your choice is stored on the device.</p>
+<p>You can change your choice in the app under <b>Settings, “Ad consent settings”</b>. Where required, there is also a “Privacy settings” link at the bottom of the home screen. You can reset or delete the advertising ID in Android settings.</p>
+<p>More: <a href="https://policies.google.com/technologies/partner-sites?hl=en">how Google uses data from partner apps</a>, <a href="https://policies.google.com/privacy?hl=en">Google privacy policy</a>.</p>
+
+<h2>5. Other Google services</h2>
+<ul>
+<li><b>Google ML Kit</b> reads QR codes and scans documents on the device. Images and recognised content are not sent to Google. The libraries may send technical data: device model and system version, app name and version, performance figures, error codes and an installation identifier. <a href="https://developers.google.com/ml-kit/terms">ML Kit terms</a>.</li>
+<li><b>Google Play</b> is used to check for updates and to show the rating window.</li>
+</ul>
+<p>The other libraries work with data on the device: ZXing creates QR codes, PdfBox handles PDFs and CameraX controls the camera.</p>
+
+<h2>6. How long data is kept</h2>
+<ul>
+<li><b>QR and scan history</b>: up to 200 entries each. Beyond that, the oldest entries are removed, except favourites.</li>
+<li><b>Recent files list</b>: up to 50 entries.</li>
+<li><b>Temporary files</b>: PDF copies are deleted when you close the document or tool; the rest of the cache stays until it is cleared.</li>
+<li><b>Settings</b>: until you clear the app data or uninstall the app.</li>
+<li><b>Files you create and save</b>: until you delete them. Files in Download/AAMR remain after the app is uninstalled.</li>
+<li><b>Data collected by Google</b>: for the periods set by Google.</li>
+</ul>
+<p>If Android backup is on, the system may save the app settings and the recent files list to your Google account. QR and scan history and temporary files are not included.</p>
+
+<h2>7. How to delete data</h2>
+<ul>
+<li>QR history entries can be deleted one by one. Clearing the history removes everything except favourites.</li>
+<li>Temporary files: <b>Settings, “Clear cache”</b>.</li>
+<li>Documents: the My Files section or any file manager.</li>
+<li>All internal data at once: in Android settings, open AAMR Office Suite, then Storage, and clear the data. Uninstalling the app does the same.</li>
+<li>Ad data: reset or delete the advertising ID in Android and manage your data in your Google account.</li>
+</ul>
+<p>There are no accounts and we hold no app data, so there is nothing to delete on our side. If you have e-mailed us, we can delete the correspondence on request.</p>
+
+<h2>8. Your rights</h2>
+<p>Depending on your country, you may have the right to access, correct or delete data, restrict or object to processing, and withdraw consent. You control the data on your device yourself, and ad consent can be changed in the app settings. For data collected by Google, contact Google. For questions, write to <a href="mailto:abrorprince93@gmail.com">abrorprince93@gmail.com</a>. You can also complain to a data protection authority.</p>
+
+<h2>9. Children</h2>
+<p>The app is not intended for children under 13, and we do not knowingly collect their data.</p>
+
+<h2>10. Security</h2>
+<p>The app does not allow unencrypted network connections. Internal data is kept in the app’s private storage, which other apps cannot access. When you share a file, the other app gets temporary access to that file only.</p>
+
+<h2>11. This website</h2>
+<p>This site has no cookies, analytics or ads. It is hosted on GitHub Pages, and GitHub may log visitors’ IP addresses for security purposes. More: <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement</a>.</p>
+
+<h2>12. Changes</h2>
+<p>If this policy changes, we will update this page and the date at the top.</p>
+</article>
+</main>
+<footer class="foot">
+<div class="wrap">
+<div class="foot-grid">
+<div>
+<p data-l="ru" lang="ru">Вопросы о приложении</p>
+<p data-l="en" lang="en">Questions about the app</p>
+<a class="contact" href="mailto:abrorprince93@gmail.com">abrorprince93@gmail.com</a>
+</div>
+<div><a href="privacy.html" data-page="privacy.html"><span data-l="ru" lang="ru">Политика конфиденциальности</span>
+<span data-l="en" lang="en">Privacy policy</span></a></div>
+</div>
+<p class="small" data-l="ru" lang="ru">© 2026 AAMR. Microsoft, Excel и Word являются товарными знаками Microsoft. AAMR Office Suite разработан независимо и не связан с Microsoft.</p>
+<p class="small" data-l="en" lang="en">© 2026 AAMR. Microsoft, Excel and Word are trademarks of Microsoft. AAMR Office Suite is an independent app and is not affiliated with Microsoft.</p>
+</div>
+</footer>
+</body>
+</html>
